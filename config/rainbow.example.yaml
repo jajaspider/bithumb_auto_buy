@@ -1,0 +1,8 @@
+bithumb:
+  access_key: ""
+  secret_key: ""
+telegram:
+  api_key: ""
+  chat_id: ""
+buyAmount: 10000
+
