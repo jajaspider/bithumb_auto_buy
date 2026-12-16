@@ -93,10 +93,10 @@ async function getTokenPrice(ticker) {
 }
 
 async function main() {
-    // let orderResult = await setOrders();
-    // console.dir(orderResult, { depth: null });
-    // await messageHandler(`BTC 주문 완료: ${buyAmount}원`);
-    // await sleep(5000);
+    let orderResult = await setOrders();
+    console.dir(orderResult, { depth: null });
+    await messageHandler(`BTC 주문 완료: ${buyAmount}원`);
+    await sleep(5000);
 
     let accounts = await getAccounts();
 
@@ -118,7 +118,7 @@ async function main() {
     await messageHandler(`BTC 가치: ${btcPrice}원\nKRW 잔고: ${krwBalance}원\nBTC 잔고: ${btcBalance}BTC\n총 자산: ${krwPrice}원`);
 }
 
-// Schedule the main function to run every day at 00:05
-cron.schedule('5 0 * * *', async () => {
+// Schedule the main function to run every day at 01:05
+cron.schedule('5 1 * * *', async () => {
     await main();
 });
